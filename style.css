@@ -1,0 +1,12 @@
+body{
+    margin: 0;
+}
+
+nav{
+    display: flex;
+    padding: 0 20px;
+    background-color: blue;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
