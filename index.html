@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,41 +16,94 @@
         <p>Week 14</p>
     </nav>
 
-    <div id="content-container">
-        <div id="header-title">
-            <img src="https://tse2.mm.bing.net/th/id/OIP.xOaAMrkkvKR7JHMMP5ACcgHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="" id="header-image">
-            <div>
-                <h1>ITF Simple Bank</h1>
-                <p>Welcome to my first HTML + CSS + JS Website!</p>
+    <div class="content-container">
+        <div class="header">
+            <div class="header-top">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.xOaAMrkkvKR7JHMMP5ACcgHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="" id="header-image">
+                <div>
+                    <h1>ITF Simple Bank</h1>
+                    <p>Welcome to my first HTML + CSS + JS Website!</p>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <textarea name="header-log" id="header-log" readonly>1, Current account balance: 1000, Current cash balance: 1000
+</textarea>
             </div>
         </div>
 
-        <textarea name="bank-log" id="bank-log" disabled></textarea>
-    
-        <div id="function-container">
-            <div id="function-container-left">
-                <h1 id="function-title">Account Overview</h1>
-                <div id="function-item">
-                    <img id="function-item-image" src="https://www.freeiconspng.com/uploads/person-icon-5.png" alt="">
-                    <div>
-                        <h2>Account Information</h1>
-                        <p>Name: Taweerat Watcharamanokarn</p>
-                        <p>Type: Savings Account</p>
+        <div class="detail">
+            <div class="detail-side">
+                <h2>Account Overview</h2>
+
+                <div class="detail-item-container">
+                    <div class="detail-item">
+                        <img src="./icons/user.png" alt="">
+                        <div class="detail-content">
+                            <h3>Account Information</h3>
+                            <p>Name: Taweerat Watcharamanokarn</p>
+                            <p>Type: Savings Account</p>
+                        </div>
                     </div>
-                </div>
-                <div id="function-item">
-                    <img id="function-item-image" src="https://www.freeiconspng.com/uploads/person-icon-5.png" alt="">
-                    <div>
-                        <h2>Balance Information</h1>
-                        <p>Name: Taweerat Watcharamanokarn</p>
-                        <p>Type: Savings Account</p>
+                    <div class="detail-item">
+                        <img src="./icons/parcel.png" alt="">
+                        <div class="detail-content">
+                            <h3>Balance Information</h3>
+                            <div class="detail-item-input">
+                                <p>Current account:<br>balance</p>
+                                <input type="number" name="current-account" id="current-account" value=1000>
+                            </div>
+                            <div class="detail-item-input">
+                                <p>Current cash:<br>balance</p>
+                                <input type="number" name="current-cash" id="current-cash" value=1000>
+                            </div>
+                            <button class="changeButton" onclick="change_balance()">Change</button>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <img src="./icons/parcel.png" alt="">
+                        <div class="detail-content">
+                            <h3>Bank Operation</h3>
+                            <div class="detail-item-input-2">
+                                <select class="dw-selector">
+                                    <option value="deposit">Deposit</option>
+                                    <option value="withdraw">Withdraw</option>
+                                </select>
+                                <input type="number" name="dw-amount" id="dw-amount">
+                            <button onclick="dw_button()">Proceed</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div id="function-container-right">
-                <h1 id="function-title">Financial Tools</h1>
+            <div class="detail-side">
+                <h2>Financial Tools</h2>
+                <div class="detail-item-container">
+                    <div class="detail-item">
+                        <img src="./icons/coin.png" alt="">
+                        <div class="detail-content">
+                            <h3>Currency Converter</h3>
+                            <div class="detail-item-input">
+                                <p>Input balance: </p>
+                                <input type="number" name="input-balance" id="input-balance">
+                            </div>
+                            <div class="detail-item-input">
+                                <p>Output balance: </p>
+                                <input type="number" name="output-balance" id="output-balance">
+                            </div>
+                            <div class="detail-item-input-2">
+                                <p>Input currency:</p>     
+                                <select>
+                                    <option value="usd">USD</option>
+                                    <option value="thb">THB</option>
+                                </select>
+                                <button>Convert</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>
